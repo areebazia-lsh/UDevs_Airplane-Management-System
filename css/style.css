@@ -1,0 +1,779 @@
+/* =========================
+   AeroDesk Airline Dashboard
+   Modern Flight Theme
+========================= */
+
+:root {
+    --primary: #0066ff;
+    --primary-dark: #003b8f;
+    --sky: #00bfff;
+    --navy: #071a3d;
+
+    --bg: #d4d8df;
+    --card: #ffffff;
+    --border: #dce7f7;
+
+    --text: #10213d;
+    --muted: #7989a4;
+
+    --green: #16c784;
+    --orange: #ffb020;
+    --red: #ff5b6e;
+
+    --shadow: 0 10px 30px rgba(0, 78, 170, .08);
+}
+
+
+/* GLOBAL */
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body {
+    font-family:'Inter', sans-serif;
+    background:
+    linear-gradient(135deg,#f5f9ff,#eef5ff);
+
+    color:var(--text);
+}
+
+
+/* APP */
+
+.app-shell {
+    display:flex;
+    min-height:100vh;
+}
+
+
+/* =========================
+        SIDEBAR
+========================= */
+
+
+.sidebar {
+
+    width:260px;
+    background:
+    linear-gradient(180deg,#071a3d,#003b8f);
+
+    color:white;
+
+    padding:25px 18px;
+
+    position:fixed;
+    height:100vh;
+
+    box-shadow:10px 0 30px rgba(0,0,0,.15);
+
+}
+
+
+
+.sidebar-brand {
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.logo-badge {
+
+    width:45px;
+    height:45px;
+
+    border-radius:14px;
+
+    background:
+    linear-gradient(135deg,#00c6ff,#0066ff);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-size:22px;
+
+    box-shadow:
+    0 10px 25px rgba(0,174,255,.35);
+
+}
+
+
+
+.brand-name {
+
+    font-family:'Space Grotesk';
+    font-size:20px;
+    font-weight:700;
+
+}
+
+
+.brand-tag {
+
+    font-size:12px;
+    opacity:.7;
+
+}
+
+
+
+.sidebar-section-label {
+
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:1px;
+
+    opacity:.6;
+
+    margin:25px 0 12px;
+
+}
+
+
+
+.nav-link {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:#dce9ff;
+
+    text-decoration:none;
+
+    padding:13px 15px;
+
+    border-radius:12px;
+
+    margin-bottom:8px;
+
+    transition:.3s;
+
+}
+
+
+
+.nav-link:hover {
+
+    background:
+    rgba(255,255,255,.15);
+
+    color:white;
+
+    transform:translateX(5px);
+
+}
+
+
+
+.sidebar-foot {
+
+    position:absolute;
+
+    bottom:30px;
+
+    font-size:13px;
+
+}
+
+
+
+.status-dot {
+
+    display:inline-block;
+
+    width:10px;
+    height:10px;
+
+    background:#18e37a;
+
+    border-radius:50%;
+
+    margin-right:8px;
+
+}
+
+
+/* MAIN */
+
+.main-col {
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+}
+
+
+
+/* =========================
+          TOPBAR
+========================= */
+
+
+.topbar {
+
+    height:90px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 35px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+
+
+.page-eyebrow {
+
+    color:var(--primary);
+
+    font-size:12px;
+
+}
+
+
+
+h1 {
+
+    font-family:'Space Grotesk';
+
+    font-size:30px;
+
+}
+
+
+
+/* chips */
+
+.clock-chip {
+
+    background:#eef5ff;
+
+    padding:10px 15px;
+
+    border-radius:12px;
+
+    color:var(--primary-dark);
+
+    font-size:13px;
+
+}
+
+
+
+/* =========================
+        CONTENT
+========================= */
+
+
+.page-content {
+
+    padding:30px;
+
+}
+
+
+
+/* CARDS */
+
+.stat-card {
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+
+.stat-card:hover {
+
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 20px 40px rgba(0,102,255,.18);
+
+}
+
+
+
+.stat-icon {
+
+    width:48px;
+    height:48px;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:22px;
+
+}
+
+
+
+.icon-teal {
+
+    background:#dff8ff;
+    color:#009dcc;
+
+}
+
+
+.icon-purple {
+
+    background:#eee5ff;
+    color:#805cff;
+
+}
+
+
+.icon-amber {
+
+    background:#fff3d6;
+    color:#ff9800;
+
+}
+
+
+.icon-pink {
+
+    background:#ffe3e8;
+    color:#ff4661;
+
+}
+
+
+
+.stat-value {
+
+    font-size:32px;
+
+    font-family:'Space Grotesk';
+
+    font-weight:700;
+
+}
+
+
+
+.stat-label {
+
+    color:var(--muted);
+
+    font-size:14px;
+
+}
+
+
+
+.stat-trend {
+
+    font-size:13px;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#e9fff5;
+
+    color:var(--green);
+
+}
+
+
+
+/* =========================
+        PANELS
+========================= */
+
+
+.panel-card {
+
+    background:white;
+
+    border-radius:22px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    overflow:hidden;
+
+}
+
+
+
+.table-toolbar {
+
+    padding:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+.panel-title {
+
+    font-size:20px;
+
+    font-weight:700;
+
+    font-family:'Space Grotesk';
+
+}
+
+
+.panel-subtitle {
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+
+/* TABLE */
+
+
+.board-table {
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+
+
+.board-table th {
+
+    background:#f3f7ff;
+
+    color:#61718d;
+
+    padding:15px;
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+}
+
+
+
+.board-table td {
+
+    padding:17px;
+
+    border-bottom:1px solid #edf2fa;
+
+}
+
+
+
+.board-table tr {
+
+    transition:.25s;
+
+}
+
+
+
+.board-table tbody tr:hover {
+
+    background:#f7fbff;
+
+    transform:scale(1.01);
+
+}
+
+
+
+.flight-code {
+
+    color:var(--primary);
+
+    font-weight:700;
+
+}
+
+
+
+/* STATUS */
+
+
+.status-pill {
+
+    padding:7px 14px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+.status-boarding {
+
+    background:#fff1d6;
+    color:#e38b00;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+
+.status-ontime,
+.status-landed {
+
+    background:#dcfff0;
+
+    color:#009b58;
+
+}
+
+
+
+.status-delayed {
+
+    background:#fff0c7;
+
+    color:#bd7900;
+
+}
+
+
+
+.status-cancelled {
+
+    background:#ffe0e5;
+
+    color:#e50032;
+
+}
+
+
+
+@keyframes pulse {
+
+    50% {
+
+        box-shadow:0 0 0 8px rgba(255,176,32,.15);
+
+    }
+
+}
+
+
+/* ALERTS */
+
+
+.alert-item {
+
+    display:flex;
+
+    gap:15px;
+
+    padding:18px 25px;
+
+    border-bottom:1px solid #edf2fa;
+
+}
+
+
+
+.cell-title {
+
+    font-weight:600;
+
+}
+
+
+.cell-sub {
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+/* PROGRESS */
+
+
+.progress-track {
+
+    height:10px;
+
+    background:#e9f1ff;
+
+    border-radius:20px;
+
+}
+
+
+.progress-fill {
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(90deg,#0066ff,#00c6ff);
+
+}
+
+
+
+/* =========================
+          FOOTER
+========================= */
+
+
+.site-footer {
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:40px 30px;
+
+    border-top:1px solid var(--border);
+
+}
+
+
+
+.footer-social a {
+
+    color:var(--primary);
+
+    margin-right:15px;
+
+    font-size:20px;
+
+}
+
+
+
+.footer-bottom {
+
+    margin-top:30px;
+
+    padding-top:20px;
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.sidebar{
+
+    transform:translateX(-100%);
+
+}
+
+
+.main-col{
+
+    margin-left:0;
+
+    width:100%;
+
+}
+
+
+.page-content{
+
+    padding:15px;
+
+}
+
+
+}
+
+
+
+/* BUTTON */
+
+.btn-teal {
+
+    background:linear-gradient(135deg,#0066ff,#00bfff);
+
+    border:none;
+
+    color:white;
+
+    border-radius:12px;
+
+    padding:10px 18px;
+
+    transition:.3s;
+
+}
+
+
+
+.btn-teal:hover {
+
+    transform:translateY(-3px);
+
+    color:white;
+
+    box-shadow:0 10px 25px rgba(0,102,255,.3);
+
+}
