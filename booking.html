@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Ticket · AeroDesk</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+        <div>
+          <div class="brand-name">AeroDesk</div>
+          <div class="brand-tag">Flight Ops</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="index.html" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Home Dashboard</a>
+        <a href="tickets.html" class="nav-link"><i class="bi bi-ticket-perforated-fill"></i> Ticket Management</a>
+
+        <div class="sidebar-section-label">Flight Board</div>
+        <a href="departures.html" class="nav-link"><i class="bi bi-airplane-engines-fill"></i> Departures</a>
+        <a href="arrivals.html" class="nav-link"><i class="bi bi-signpost-split-fill"></i> Arrivals</a>
+
+        <div class="sidebar-section-label">Passenger Services</div>
+        <a href="booking.html" class="nav-link"><i class="bi bi-send-check-fill"></i> Book a Ticket</a>
+        <a href="meals.html" class="nav-link"><i class="bi bi-cup-hot-fill"></i> Lunch &amp; Meals</a>
+        <a href="baggage.html" class="nav-link"><i class="bi bi-suitcase2-fill"></i> Baggage Info</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>Systems normal
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-col">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="sidebar-toggle" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+          <div>
+            <div class="page-eyebrow">// passenger services</div>
+            <h1>Book a Ticket</h1>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 topbar-actions">
+          <span class="clock-chip d-none d-md-inline-flex" data-clock>UTC <strong>00:00:00</strong></span>
+          <span class="clock-chip d-none d-lg-inline-flex"><i class="bi bi-geo-alt me-1"></i>LHE — Terminal 1</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-teal"><i class="bi bi-globe-americas"></i></div>
+              <div class="stat-value mt-3">Any city</div>
+              <div class="stat-label">Book from anywhere to anywhere</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-purple"><i class="bi bi-lightning-charge-fill"></i></div>
+              <div class="stat-value mt-3">Instant</div>
+              <div class="stat-label">PNR generated on confirmation</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-amber"><i class="bi bi-cup-hot-fill"></i></div>
+              <div class="stat-value mt-3">Optional</div>
+              <div class="stat-label">Add lunch to your booking</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-pink"><i class="bi bi-suitcase2-fill"></i></div>
+              <div class="stat-value mt-3">Checked</div>
+              <div class="stat-label">See baggage limits before you fly</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOOKING FORM -->
+        <div class="panel-card mb-4">
+          <div class="table-toolbar">
+            <div>
+              <div class="panel-title">Search &amp; book a flight</div>
+              <div class="panel-subtitle">Type any origin and destination — no fixed route list</div>
+            </div>
+          </div>
+
+          <div class="booking-panel pt-0">
+            <form id="bookingForm">
+              <div class="row g-3 mb-3">
+                <div class="col-md-3">
+                  <label class="form-label" for="tripOneWay">Trip type</label>
+                  <div class="d-flex gap-3 pt-2">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="tripType" id="tripOneWay" value="one" checked>
+                      <label class="form-check-label" for="tripOneWay">One way</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="tripType" id="tripRound" value="round">
+                      <label class="form-check-label" for="tripRound">Round trip</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label" for="fromCity"><i class="bi bi-airplane-engines-fill me-1"></i>From (any city)</label>
+                  <input type="text" class="form-control" id="fromCity" placeholder="e.g. Lahore, or any city worldwide" required>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="toCity"><i class="bi bi-signpost-split-fill me-1"></i>To (any city)</label>
+                  <input type="text" class="form-control" id="toCity" placeholder="e.g. Toronto, or any city worldwide" required>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label" for="departDate">Departure date</label>
+                  <input type="date" class="form-control" id="departDate" required>
+                </div>
+                <div class="col-md-2 d-none" id="returnDateWrap">
+                  <label class="form-label" for="returnDate">Return date</label>
+                  <input type="date" class="form-control" id="returnDate">
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label" for="passengerCount">Passengers</label>
+                  <input type="number" class="form-control" id="passengerCount" min="1" max="9" value="1">
+                </div>
+              </div>
+
+              <div class="row g-3 mt-1">
+                <div class="col-md-3">
+                  <label class="form-label" for="travelClass">Travel class</label>
+                  <select class="form-select" id="travelClass">
+                    <option value="economy">Economy</option>
+                    <option value="business">Business</option>
+                    <option value="first">First</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label" for="mealPref"><i class="bi bi-cup-hot-fill me-1"></i>Lunch preference</label>
+                  <select class="form-select" id="mealPref">
+                    <option value="none">No lunch add-on</option>
+                    <option value="standard">Standard Lunch — Rs 850</option>
+                    <option value="veg">Vegetarian Lunch — Rs 750</option>
+                    <option value="halal">Halal Special Lunch — Rs 900</option>
+                    <option value="vegan">Vegan Lunch — Rs 950</option>
+                  </select>
+                  <div class="form-text">See full menu on the <a href="meals.html">Lunch &amp; Meals</a> page.</div>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                  <a href="baggage.html" class="btn btn-sm w-100" style="background:#eef5ff;color:var(--primary-dark);border-radius:12px;">
+                    <i class="bi bi-suitcase2-fill me-1"></i>Check baggage limits
+                  </a>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                  <button type="submit" class="btn btn-teal w-100">
+                    <i class="bi bi-send-check-fill me-1"></i>Search &amp; Book
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="bookingSummary" class="alert d-none mt-4 mb-0" role="alert"></div>
+          </div>
+        </div>
+
+        <!-- RECENT BOOKINGS -->
+        <div class="panel-card">
+          <div class="table-toolbar">
+            <div>
+              <div class="panel-title">Bookings made this session</div>
+              <div class="panel-subtitle">Stored locally on this device</div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="board-table">
+              <thead>
+                <tr>
+                  <th>PNR</th>
+                  <th>Route</th>
+                  <th>Date</th>
+                  <th>Passengers</th>
+                  <th>Class</th>
+                  <th>Fare</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody">
+                <tr><td colspan="7" class="text-center text-muted-soft py-4">No bookings yet this session.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="footer-brand">
+                <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+                <div class="brand-name font-display fw-bold">AeroDesk</div>
+              </div>
+              <p class="small text-muted-soft mb-0">
+                A lightweight control tower for airline staff — manage tickets,
+                track departures and arrivals, and keep every gate on schedule.
+              </p>
+              <div class="footer-social">
+                <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Navigate</h6>
+              <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="tickets.html">Tickets</a></li>
+                <li><a href="departures.html">Departures</a></li>
+                <li><a href="arrivals.html">Arrivals</a></li>
+                <li><a href="booking.html">Book a Ticket</a></li>
+                <li><a href="meals.html">Lunch &amp; Meals</a></li>
+                <li><a href="baggage.html">Baggage Info</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Company</h6>
+              <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Support</a></li>
+              </ul>
+            </div>
+            <div class="col-lg-4">
+              <h6>Operations desk</h6>
+              <ul>
+                <li><i class="bi bi-envelope me-2"></i>ops@aerodesk.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+92 00 111 222 333</li>
+                <li><i class="bi bi-geo-alt me-2"></i>Terminal 1, Gate Ops Center</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 AeroDesk. All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

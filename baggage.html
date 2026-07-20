@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baggage Info · AeroDesk</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+        <div>
+          <div class="brand-name">AeroDesk</div>
+          <div class="brand-tag">Flight Ops</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="index.html" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Home Dashboard</a>
+        <a href="tickets.html" class="nav-link"><i class="bi bi-ticket-perforated-fill"></i> Ticket Management</a>
+
+        <div class="sidebar-section-label">Flight Board</div>
+        <a href="departures.html" class="nav-link"><i class="bi bi-airplane-engines-fill"></i> Departures</a>
+        <a href="arrivals.html" class="nav-link"><i class="bi bi-signpost-split-fill"></i> Arrivals</a>
+
+        <div class="sidebar-section-label">Passenger Services</div>
+        <a href="booking.html" class="nav-link"><i class="bi bi-send-check-fill"></i> Book a Ticket</a>
+        <a href="meals.html" class="nav-link"><i class="bi bi-cup-hot-fill"></i> Lunch &amp; Meals</a>
+        <a href="baggage.html" class="nav-link"><i class="bi bi-suitcase2-fill"></i> Baggage Info</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>Systems normal
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-col">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="sidebar-toggle" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+          <div>
+            <div class="page-eyebrow">// passenger services</div>
+            <h1>Baggage Info</h1>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 topbar-actions">
+          <span class="clock-chip d-none d-md-inline-flex" data-clock>UTC <strong>00:00:00</strong></span>
+          <span class="clock-chip d-none d-lg-inline-flex"><i class="bi bi-geo-alt me-1"></i>LHE — Terminal 1</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-teal"><i class="bi bi-suitcase2-fill"></i></div>
+              <div class="stat-value mt-3">15–30 kg</div>
+              <div class="stat-label">Economy checked allowance</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-purple"><i class="bi bi-briefcase-fill"></i></div>
+              <div class="stat-value mt-3">25–40 kg</div>
+              <div class="stat-label">Business checked allowance</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-amber"><i class="bi bi-bag-fill"></i></div>
+              <div class="stat-value mt-3">7–12 kg</div>
+              <div class="stat-label">Cabin baggage, all classes</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-pink"><i class="bi bi-cash-stack"></i></div>
+              <div class="stat-value mt-3">Rs 1,000+</div>
+              <div class="stat-label">Excess baggage fee per kg</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="panel-card h-100">
+              <div class="table-toolbar">
+                <div>
+                  <div class="panel-title">Baggage weight limits by class</div>
+                  <div class="panel-subtitle">Minimum reference &amp; maximum free-allowance weight per flight</div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="board-table">
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>Cabin bag (max)</th>
+                      <th>Checked bag (min)</th>
+                      <th>Checked bag (max)</th>
+                      <th>Excess fee / kg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="flight-code">Economy</td>
+                      <td><span class="baggage-limit-badge">7 kg</span></td>
+                      <td><span class="baggage-limit-badge">15 kg</span></td>
+                      <td><span class="baggage-limit-badge">30 kg</span></td>
+                      <td>Rs 1,500</td>
+                    </tr>
+                    <tr>
+                      <td class="flight-code">Business</td>
+                      <td><span class="baggage-limit-badge">10 kg</span></td>
+                      <td><span class="baggage-limit-badge">25 kg</span></td>
+                      <td><span class="baggage-limit-badge">40 kg</span></td>
+                      <td>Rs 1,200</td>
+                    </tr>
+                    <tr>
+                      <td class="flight-code">First</td>
+                      <td><span class="baggage-limit-badge">12 kg</span></td>
+                      <td><span class="baggage-limit-badge">30 kg</span></td>
+                      <td><span class="baggage-limit-badge">50 kg</span></td>
+                      <td>Rs 1,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-4 pt-0">
+                <p class="cell-sub mb-0">
+                  <i class="bi bi-info-circle me-1"></i>
+                  "Checked bag (min)" is the reference weight below which bags are considered light/under-packed for that
+                  class; "Checked bag (max)" is the free allowance ceiling. Bags below the minimum travel free with no
+                  restriction. Bags above the maximum are charged the excess fee per kg shown.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="panel-card h-100">
+              <div class="table-toolbar">
+                <div>
+                  <div class="panel-title">Baggage calculator</div>
+                  <div class="panel-subtitle">Check your bag against the limit</div>
+                </div>
+              </div>
+              <div class="p-4 pt-0">
+                <div class="calc-card">
+                  <form id="baggageForm">
+                    <div class="mb-3">
+                      <label class="form-label" for="baggageClass">Travel class</label>
+                      <select class="form-select" id="baggageClass">
+                        <option value="economy">Economy</option>
+                        <option value="business">Business</option>
+                        <option value="first">First</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label" for="baggageWeight">Checked baggage weight (kg)</label>
+                      <input type="number" class="form-control" id="baggageWeight" min="0" step="0.5" placeholder="e.g. 27" required>
+                    </div>
+                    <button type="submit" class="btn btn-teal w-100">
+                      <i class="bi bi-calculator-fill me-1"></i>Check allowance
+                    </button>
+                  </form>
+                  <div id="baggageResult" class="alert d-none mt-3 mb-0" role="alert"></div>
+                </div>
+                <a href="booking.html" class="btn btn-sm w-100 mt-3" style="background:#eef5ff;color:var(--primary-dark);border-radius:12px;">
+                  <i class="bi bi-arrow-left-short me-1"></i>Back to booking
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="footer-brand">
+                <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+                <div class="brand-name font-display fw-bold">AeroDesk</div>
+              </div>
+              <p class="small text-muted-soft mb-0">
+                A lightweight control tower for airline staff — manage tickets,
+                track departures and arrivals, and keep every gate on schedule.
+              </p>
+              <div class="footer-social">
+                <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Navigate</h6>
+              <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="tickets.html">Tickets</a></li>
+                <li><a href="departures.html">Departures</a></li>
+                <li><a href="arrivals.html">Arrivals</a></li>
+                <li><a href="booking.html">Book a Ticket</a></li>
+                <li><a href="meals.html">Lunch &amp; Meals</a></li>
+                <li><a href="baggage.html">Baggage Info</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Company</h6>
+              <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Support</a></li>
+              </ul>
+            </div>
+            <div class="col-lg-4">
+              <h6>Operations desk</h6>
+              <ul>
+                <li><i class="bi bi-envelope me-2"></i>ops@aerodesk.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+92 00 111 222 333</li>
+                <li><i class="bi bi-geo-alt me-2"></i>Terminal 1, Gate Ops Center</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 AeroDesk. All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

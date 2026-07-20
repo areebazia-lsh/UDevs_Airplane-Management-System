@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunch &amp; Meals · AeroDesk</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+        <div>
+          <div class="brand-name">AeroDesk</div>
+          <div class="brand-tag">Flight Ops</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="index.html" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Home Dashboard</a>
+        <a href="tickets.html" class="nav-link"><i class="bi bi-ticket-perforated-fill"></i> Ticket Management</a>
+
+        <div class="sidebar-section-label">Flight Board</div>
+        <a href="departures.html" class="nav-link"><i class="bi bi-airplane-engines-fill"></i> Departures</a>
+        <a href="arrivals.html" class="nav-link"><i class="bi bi-signpost-split-fill"></i> Arrivals</a>
+
+        <div class="sidebar-section-label">Passenger Services</div>
+        <a href="booking.html" class="nav-link"><i class="bi bi-send-check-fill"></i> Book a Ticket</a>
+        <a href="meals.html" class="nav-link"><i class="bi bi-cup-hot-fill"></i> Lunch &amp; Meals</a>
+        <a href="baggage.html" class="nav-link"><i class="bi bi-suitcase2-fill"></i> Baggage Info</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>Systems normal
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-col">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="sidebar-toggle" aria-label="Toggle navigation">
+            <i class="bi bi-list fs-4"></i>
+          </button>
+          <div>
+            <div class="page-eyebrow">// passenger services</div>
+            <h1>Lunch &amp; Meals</h1>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 topbar-actions">
+          <span class="clock-chip d-none d-md-inline-flex" data-clock>UTC <strong>00:00:00</strong></span>
+          <span class="clock-chip d-none d-lg-inline-flex"><i class="bi bi-geo-alt me-1"></i>LHE — Terminal 1</span>
+        </div>
+      </header>
+
+      <main class="page-content">
+
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-teal"><i class="bi bi-cup-hot-fill"></i></div>
+              <div class="stat-value mt-3">6</div>
+              <div class="stat-label">Lunch items on the menu</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-purple"><i class="bi bi-cash-coin"></i></div>
+              <div class="stat-value mt-3">Rs 866</div>
+              <div class="stat-label">Average lunch price</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-amber"><i class="bi bi-leaf-fill"></i></div>
+              <div class="stat-value mt-3">3</div>
+              <div class="stat-label">Vegetarian / vegan options</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon icon-pink"><i class="bi bi-star-fill"></i></div>
+              <div class="stat-value mt-3">Chicken Biryani</div>
+              <div class="stat-label">Chef's special</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="panel-card">
+              <div class="table-toolbar">
+                <div>
+                  <div class="panel-title">In-flight Lunch Menu</div>
+                  <div class="panel-subtitle">Prices in Pakistani Rupees (Rs) · served on flights over 2 hours</div>
+                </div>
+              </div>
+
+              <div class="p-4 pt-0">
+                <div class="row g-3" id="mealGrid">
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="biryani" data-name="Chicken Biryani" data-price="950">
+                      <div class="meal-icon"><i class="bi bi-egg-fried"></i></div>
+                      <div class="meal-name">Chicken Biryani</div>
+                      <div class="meal-desc">Fragrant basmati rice, spiced chicken, raita &amp; salad.</div>
+                      <span class="meal-tag">Chef's special</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 950</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="grilled" data-name="Grilled Chicken &amp; Rice" data-price="900">
+                      <div class="meal-icon"><i class="bi bi-fire"></i></div>
+                      <div class="meal-name">Grilled Chicken &amp; Rice</div>
+                      <div class="meal-desc">Herb-grilled chicken breast, steamed rice, grilled vegetables.</div>
+                      <span class="meal-tag">Bestseller</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 900</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="beef" data-name="Beef Karahi with Naan" data-price="1050">
+                      <div class="meal-icon"><i class="bi bi-brightness-high"></i></div>
+                      <div class="meal-name">Beef Karahi with Naan</div>
+                      <div class="meal-desc">Traditional beef karahi, garlic naan, side salad.</div>
+                      <span class="meal-tag" style="background:#fff1d6;color:#e38b00;">Halal certified</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 1,050</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="veg-biryani" data-name="Vegetable Biryani" data-price="750">
+                      <div class="meal-icon"><i class="bi bi-leaf-fill"></i></div>
+                      <div class="meal-name">Vegetable Biryani</div>
+                      <div class="meal-desc">Mixed seasonal vegetables, basmati rice, raita.</div>
+                      <span class="meal-tag">Vegetarian</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 750</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="vegan-bowl" data-name="Vegan Buddha Bowl" data-price="950">
+                      <div class="meal-icon"><i class="bi bi-flower1"></i></div>
+                      <div class="meal-name">Vegan Buddha Bowl</div>
+                      <div class="meal-desc">Quinoa, chickpeas, roasted vegetables, tahini dressing.</div>
+                      <span class="meal-tag">Vegan</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 950</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="meal-card" data-id="sandwich" data-name="Club Sandwich Combo" data-price="600">
+                      <div class="meal-icon"><i class="bi bi-basket2-fill"></i></div>
+                      <div class="meal-name">Club Sandwich Combo</div>
+                      <div class="meal-desc">Triple-decker sandwich, fries, soft drink.</div>
+                      <span class="meal-tag" style="background:#eee5ff;color:#805cff;">Light option</span>
+                      <div class="d-flex justify-content-between align-items-center mt-2">
+                        <span class="meal-price">Rs 600</span>
+                        <div class="qty-stepper">
+                          <button type="button" class="qty-btn" data-action="dec">−</button>
+                          <span class="qty-value">0</span>
+                          <button type="button" class="qty-btn" data-action="inc">+</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="panel-card h-100">
+              <div class="table-toolbar">
+                <div>
+                  <div class="panel-title">Your lunch order</div>
+                  <div class="panel-subtitle">Add items from the menu</div>
+                </div>
+              </div>
+              <div class="p-4 pt-0">
+                <div id="orderList">
+                  <div class="text-muted-soft small py-2">No lunch items selected yet.</div>
+                </div>
+                <div class="order-total-row">
+                  <span>Total</span>
+                  <span class="mono" id="orderTotal">Rs 0</span>
+                </div>
+                <div class="text-muted-soft small mt-1 mb-3"><span id="orderCount">0</span> item(s) selected</div>
+                <button type="button" id="confirmMealBtn" class="btn btn-teal w-100">
+                  <i class="bi bi-check2-circle me-1"></i>Confirm lunch selection
+                </button>
+                <div id="mealConfirmMsg" class="alert d-none mt-3 mb-0" role="alert"></div>
+                <a href="booking.html" class="btn btn-sm w-100 mt-3" style="background:#eef5ff;color:var(--primary-dark);border-radius:12px;">
+                  <i class="bi bi-arrow-left-short me-1"></i>Back to booking
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container-fluid">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="footer-brand">
+                <div class="logo-badge"><i class="bi bi-airplane-fill"></i></div>
+                <div class="brand-name font-display fw-bold">AeroDesk</div>
+              </div>
+              <p class="small text-muted-soft mb-0">
+                A lightweight control tower for airline staff — manage tickets,
+                track departures and arrivals, and keep every gate on schedule.
+              </p>
+              <div class="footer-social">
+                <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Navigate</h6>
+              <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="tickets.html">Tickets</a></li>
+                <li><a href="departures.html">Departures</a></li>
+                <li><a href="arrivals.html">Arrivals</a></li>
+                <li><a href="booking.html">Book a Ticket</a></li>
+                <li><a href="meals.html">Lunch &amp; Meals</a></li>
+                <li><a href="baggage.html">Baggage Info</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+              <h6>Company</h6>
+              <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Support</a></li>
+              </ul>
+            </div>
+            <div class="col-lg-4">
+              <h6>Operations desk</h6>
+              <ul>
+                <li><i class="bi bi-envelope me-2"></i>ops@aerodesk.com</li>
+                <li><i class="bi bi-telephone me-2"></i>+92 00 111 222 333</li>
+                <li><i class="bi bi-geo-alt me-2"></i>Terminal 1, Gate Ops Center</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 AeroDesk. All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
